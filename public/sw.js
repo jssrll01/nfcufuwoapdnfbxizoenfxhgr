@@ -1,4 +1,4 @@
-const C='nfc-v1'
+const C='nfc-v2'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
 const c=await caches.open(C),r=await fetch('/',{cache:'reload'}),h=await r.clone().text()
 await c.put('/',r)

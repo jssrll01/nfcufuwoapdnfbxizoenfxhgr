@@ -24,9 +24,9 @@ NotSupportedError:'No usable NFC adapter, or this tag is not supported.',
 NotReadableError:'Cannot reach NFC. Turn NFC on and retry.',
 NetworkError:'Transfer failed. The tag may be read-only, too small or moved away.',
 AbortError:'Cancelled.',TimeoutError:'Timed out. Tap the button and try again.'}[e.name]||e.message)
-export async function run(mode,signal,message){
+export async function run(mode,signal,message,opt={}){
 const n=new window.NDEFReader()
-if(mode==='write')return n.write(message,{signal,overwrite:true})
+if(mode==='write')return n.write(message,{signal,overwrite:opt.overwrite!==false})
 if(mode==='lock')return n.makeReadOnly({signal})
 return new Promise((ok,no)=>{
 signal.addEventListener('abort',()=>no(signal.reason))
